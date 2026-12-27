@@ -46,7 +46,7 @@ java -cp target/classes miniredis.Main
 
 | Group | Commands |
 |---|---|
-| Strings | `SET` (with `NX XX GET EX PX EXAT PXAT KEEPTTL`), `GET`, `MSET`, `MGET`, `APPEND`, `STRLEN`, `INCR`, `DECR`, `INCRBY`, `DECRBY` |
+| Strings | `SET` (with `NX XX GET EX PX EXAT PXAT KEEPTTL`), `GET`, `GETDEL`, `MSET`, `MGET`, `APPEND`, `STRLEN`, `INCR`, `DECR`, `INCRBY`, `DECRBY` |
 | Lists | `LPUSH`, `RPUSH`, `LPOP`, `RPOP`, `LLEN`, `LRANGE` |
 | Hashes | `HSET`, `HGET`, `HDEL`, `HEXISTS`, `HLEN`, `HGETALL`, `HINCRBY` |
 | Sets | `SADD`, `SREM`, `SISMEMBER`, `SCARD`, `SMEMBERS`, `SINTER` |
@@ -73,7 +73,7 @@ sockets -> Selector -> RespParser -> CommandTable -> Database -> AppendOnlyFile 
 
 ## Tests
 
-- `mvn test` runs 25 tests. One of them cuts the log file at every possible byte and checks what comes back.
+- `mvn test` runs 26 tests. One of them cuts the log file at every possible byte and checks what comes back.
 - `scripts/compare_with_redis.py` sends the same random commands to this server and to a real Redis. In 500,000 commands against Redis 7.0.15, every reply matched. Scores such as `0.1` are left out, because that Redis version prints them as `0.10000000000000001`.
 - `scripts/crash_test.py` kills the server with `kill -9` while it is writing. In 25 kills, no confirmed transaction was lost. This tests a crash of the program, not a power cut.
 

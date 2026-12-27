@@ -27,7 +27,7 @@ maybe = lambda *words: list(words) if random.random() < 0.3 else []
 
 COMMANDS = [
     lambda: ["SET", k(), m()] + maybe("NX") + maybe("XX") + maybe("GET") + maybe("EX", random.choice(["100", "0", "x", "-1"])) + maybe("KEEPTTL"),
-    lambda: ["GET", k()], lambda: ["APPEND", k(), m()], lambda: ["STRLEN", k()],
+    lambda: ["GET", k()], lambda: ["GETDEL", k()], lambda: ["APPEND", k(), m()], lambda: ["STRLEN", k()],
     lambda: ["SET", k(), n()], lambda: ["INCR", k()], lambda: ["DECR", k()], lambda: ["INCRBY", k(), n()], lambda: ["DECRBY", k(), n()],
     lambda: ["MSET"] + [x for _ in range(random.randint(1, 2)) for x in (k(), m())] + maybe("odd"), lambda: ["MGET"] + some(k),
     lambda: ["DEL"] + some(k), lambda: ["DEL", k()], lambda: ["EXISTS"] + some(k), lambda: ["TYPE", k()],

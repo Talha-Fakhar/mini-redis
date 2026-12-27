@@ -8,6 +8,7 @@ final class StringCommands {
     static void register(CommandTable table) {
         table.add("SET", -3, StringCommands::set);
         table.add("GET", 2, c -> c.out.bulk(c.db.get(c.args[1], String.class)));
+        table.add("GETDEL", 2, StringCommands::getDel);
         table.add("MSET", -3, StringCommands::mset);
         table.add("MGET", -2, StringCommands::mget);
         table.add("APPEND", 3, StringCommands::append);
@@ -81,6 +82,17 @@ final class StringCommands {
         }
         long unit = option.startsWith("EX") ? 1000 : 1;
         return KeyCommands.deadline(db, amount, unit, !option.endsWith("AT"), "set");
+    }
+
+    /** Returns the value and deletes the key. Logged as a DEL, because a replay has nobody to return it to. */
+    private static void getDel(Call c) {
+        String key = c.args[1];
+        String value = c.db.get(key, String.class);
+        if (value != null) {
+            c.db.remove(key);
+            c.changedAs(key, "DEL", key);
+        }
+        c.out.bulk(value);
     }
 
     private static void mset(Call c) {

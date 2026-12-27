@@ -98,6 +98,24 @@ class PersistenceTest {
     }
 
     @Test
+    void getDelReturnsTheValueOnceAndStaysDeleted() throws Exception {
+        withServer(c -> {
+            c.call("SET", "token", "abc", "EX", "100");
+            assertEquals("abc", c.call("GETDEL", "token"));
+            assertNull(c.call("GETDEL", "token"));
+            c.call("RPUSH", "list", "x");
+            assertTrue(c.call("GETDEL", "list").toString().startsWith("-WRONGTYPE"));
+            assertEquals(1L, c.call("LLEN", "list"));
+            c.call("SET", "token", "new");
+        });
+        withServer(c -> {
+            assertEquals("new", c.call("GETDEL", "token"));
+            assertEquals(-2L, c.call("TTL", "token"));
+        });
+        withServer(c -> assertNull(c.call("GET", "token")));
+    }
+
+    @Test
     void timePassesWhileTheServerIsOff() throws Exception {
         withServer(c -> c.call("SET", "k", "1", "EX", "10"));
         clock.addAndGet(9_000);
