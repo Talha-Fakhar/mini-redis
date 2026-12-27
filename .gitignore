@@ -1,0 +1,6 @@
+target/
+*.aof
+*.aof.rewrite
+.idea/
+.vscode/
+*.iml
