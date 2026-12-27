@@ -103,5 +103,3 @@ For the simple commands the benchmark client is probably the limit, so read thes
 - [Redis protocol specification](https://redis.io/docs/latest/develop/reference/protocol-spec/)
 - [Redis persistence](https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/)
 - [CodeCrafters: build your own Redis](https://codecrafters.io/challenges/redis), the idea for the project
-
-Built with the help of Claude, an AI assistant.
